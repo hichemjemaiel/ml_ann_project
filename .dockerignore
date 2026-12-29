@@ -1,0 +1,16 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+data/*
+!data/wdbc.data
+figures/*
+!figures/mcnemar.csv
+!figures/shap_importance.csv
+ANN_WDBC_project.ipynb
+EXPLICATIONS_FR.md
+README.md
+requirements.txt
+backend/tests/
+backend/requirements-dev.txt
+frontend/

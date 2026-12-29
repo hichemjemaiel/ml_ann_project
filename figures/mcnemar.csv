@@ -1,0 +1,6 @@
+ANN vs,b (ANN right only),c (other right only),p-value (train OOF),p-value (test),significant (p<0.05)
+Logistic Regression,5,2,0.453125,1.0,no
+SVM (RBF),4,2,0.6875,1.0,no
+KNN,8,5,0.5810546875,0.21875,no
+Decision Tree,29,3,2.5560148060321808e-06,0.34375,yes
+Random Forest,10,4,0.1795654296875,1.0,no

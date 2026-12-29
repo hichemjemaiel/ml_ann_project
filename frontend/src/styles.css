@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, sans-serif;
+  --color-cs-navy: #0f1b3d;
+  --color-cs-ink: #1d2747;
+  --color-cs-pink: #e0457b;
+  --color-cs-rose: #a01e4b;
+  --color-cs-violet: #7c5cff;
+  --color-cs-mist: #f3f1f7;
+  --color-cs-teal: #14b8a6;
+}
+
+html,
+body {
+  background: var(--color-cs-mist);
+  color: var(--color-cs-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Card used everywhere (white, very rounded, soft shadow, like a modern health dashboard) */
+.cs-card {
+  background: #fff;
+  border: 1px solid rgb(15 27 61 / 0.06);
+  border-radius: 28px;
+  box-shadow:
+    0 1px 2px rgb(15 27 61 / 0.04),
+    0 18px 40px -24px rgb(15 27 61 / 0.25);
+}
+
+.cs-glass {
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 22px;
+}
+
+.cs-hero-bg {
+  background:
+    radial-gradient(120% 90% at 85% 20%, #3b1d5e 0%, transparent 55%),
+    radial-gradient(90% 80% at 10% 100%, #5a1240 0%, transparent 60%),
+    linear-gradient(135deg, #0b1330 0%, #111c44 55%, #1a1240 100%);
+}
+
+.cs-gradient-text {
+  background: linear-gradient(90deg, #ff8fb5, #e0457b 45%, #9b7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6f9f, #e0457b 50%, #b8306c);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.4rem;
+  box-shadow: 0 10px 30px -10px rgb(224 69 123 / 0.7);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cs-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgb(224 69 123 / 0.85);
+}
+
+.cs-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 1.4rem;
+  transition: background 0.2s ease;
+}
+.cs-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.cs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cs-xai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #7c5cff, #e0457b);
+}
+
+/* Reveal-on-load animation */
+@keyframes cs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cs-rise {
+  animation: cs-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.cs-delay-1 { animation-delay: 0.08s; }
+.cs-delay-2 { animation-delay: 0.16s; }
+.cs-delay-3 { animation-delay: 0.24s; }
+.cs-delay-4 { animation-delay: 0.32s; }
+
+@keyframes cs-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.cs-float {
+  animation: cs-float 5s ease-in-out infinite;
+}
+
+@keyframes cs-pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgb(16 185 129 / 0.6); }
+  100% { box-shadow: 0 0 0 8px rgb(16 185 129 / 0); }
+}
+.cs-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+  animation: cs-pulse-dot 1.6s ease-out infinite;
+}
+
+.cs-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cs-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 1px 2px rgb(15 27 61 / 0.04),
+    0 26px 50px -24px rgb(15 27 61 / 0.35);
+}
+
+input[type='range'] {
+  accent-color: var(--color-cs-pink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-rise,
+  .cs-float,
+  .cs-live-dot {
+    animation: none !important;
+  }
+  .cs-lift,
+  .cs-btn-primary {
+    transition: none;
+  }
+}
